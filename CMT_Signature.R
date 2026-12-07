@@ -8,7 +8,7 @@ top_DEGs_filtered <- CM_DEGs %>%
   filter(padj < 0.05) %>%      
   filter(log2FoldChange > 1.25) %>%     
   group_by(CMT) %>%                  
-  arrange(padj) %>%                  
+  arrange(padj, .by_group = TRUE) %>%                  
   slice_head(n = 75) %>%             
   ungroup()
 top_DEGs_filtered
